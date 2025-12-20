@@ -1,0 +1,327 @@
+/* =================================================================
+   BASE STYLES & LAYOUT
+   ================================================================= */
+:root {
+    --primary-color: #7952b3; /* Purple/Violet */
+    --secondary-color: #a4508b;
+    --background-dark: #1f2029;
+    --card-dark: #2a2b37;
+    --text-light: #f1f1f1;
+    --text-muted: #aaaaaa;
+    --hover-light: #444555;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background-dark);
+    color: var(--text-light);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.player-container {
+    display: flex;
+    gap: 20px;
+    max-width: 900px;
+    width: 90%;
+}
+
+.player-card, .playlist-card {
+    background: var(--card-dark);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.player-card {
+    flex: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 300px;
+}
+
+.playlist-card {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* =================================================================
+   ALBUM ART & NOW PLAYING
+   ================================================================= */
+.album-art {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    border-radius: 50%;
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.05);
+    transition: transform 0.3s ease-in-out;
+}
+
+.album-art i {
+    font-size: 80px;
+    color: var(--text-light);
+    opacity: 0.8;
+}
+
+/* Keyframes for spinning animation */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.album-art.playing {
+    animation: spin 8s linear infinite;
+}
+
+.now-playing {
+    margin-bottom: 20px;
+}
+
+#song-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: var(--text-light);
+    margin-bottom: 5px;
+}
+
+#song-artist {
+    font-size: 1em;
+    color: var(--text-muted);
+}
+
+/* =================================================================
+   PROGRESS BAR & TIME
+   ================================================================= */
+.progress-bar-area {
+    width: 100%;
+    margin: 15px 0;
+}
+
+.progress-container {
+    background: var(--hover-light);
+    border-radius: 5px;
+    cursor: pointer;
+    height: 8px;
+    width: 100%;
+    overflow: hidden;
+}
+
+#progress {
+    background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+    border-radius: 5px;
+    height: 100%;
+    width: 0%; /* Controlled by JS */
+    transition: width 0.1s linear;
+}
+
+.time-box {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+/* =================================================================
+   CONTROLS & BUTTONS
+   ================================================================= */
+.controls-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.5em;
+    cursor: pointer;
+    padding: 15px;
+    transition: color 0.3s ease;
+}
+
+.control-btn:hover {
+    color: var(--primary-color);
+}
+
+.play-btn-circle {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    margin: 0 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.1s ease;
+}
+
+.play-btn-circle:active {
+    transform: scale(0.95);
+}
+
+.play-btn-circle i {
+    font-size: 1.5em;
+    color: var(--text-light);
+}
+
+
+/* =================================================================
+   VOLUME CONTROL
+   ================================================================= */
+.volume-control {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    margin-top: 10px;
+}
+
+.volume-control i {
+    color: var(--text-muted);
+    font-size: 1em;
+    margin: 0 5px;
+}
+
+#volume-slider {
+    flex-grow: 1;
+    /* Customizing the range input */
+    -webkit-appearance: none;
+    appearance: none;
+    height: 5px;
+    background: var(--hover-light);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Customizing the thumb (handle) */
+#volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    cursor: pointer;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+
+/* =================================================================
+   PLAYLIST STYLES (UPDATED FOR STACKED LAYOUT)
+   ================================================================= */
+.playlist-card h3 {
+    border-bottom: 2px solid var(--hover-light);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+#playlist {
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px; /* Space for scrollbar */
+}
+
+/* --- New Styles for Stacked Content --- */
+.playlist-item {
+    padding: 10px 15px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    
+    /* Use Flexbox to align content and icon */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+}
+
+.playlist-item:hover {
+    background-color: var(--hover-light);
+}
+
+/* Container for Title and Artist to stack them */
+.playlist-info {
+    display: flex;
+    flex-direction: column; 
+    flex-grow: 1; 
+}
+
+.playlist-title {
+    font-size: 1em;
+    font-weight: 500;
+    color: var(--text-light);
+}
+
+.playlist-artist {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    margin-top: 2px; /* Small space between title and artist */
+}
+
+/* Icon for visual interest */
+.playlist-icon {
+    font-size: 1.2em;
+    color: var(--text-muted);
+    margin-left: 10px;
+    opacity: 0; /* Hidden by default */
+    transition: opacity 0.2s;
+}
+
+.playlist-item:hover .playlist-icon,
+.playlist-item.active .playlist-icon {
+    opacity: 1; /* Show on hover or when active */
+    color: var(--secondary-color);
+}
+
+
+/* --- Active State Styles --- */
+.playlist-item.active {
+    background-color: var(--primary-color);
+    color: var(--background-dark); /* Text becomes dark on light background */
+    font-weight: bold;
+    border-color: var(--secondary-color);
+}
+
+/* Force text to be readable dark color when active */
+.playlist-item.active .playlist-title,
+.playlist-item.active .playlist-artist,
+.playlist-item.active .playlist-icon {
+    color: var(--background-dark); 
+}
+
+
+/* Custom Scrollbar for Playlist */
+#playlist::-webkit-scrollbar {
+    width: 8px;
+}
+
+#playlist::-webkit-scrollbar-track {
+    background: var(--hover-light);
+    border-radius: 4px;
+}
+
+#playlist::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}

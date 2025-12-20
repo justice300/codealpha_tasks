@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Music Player</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+<div class="player-container">
+    <div class="player-card">
+        <h2>🎶 Music Player</h2>
+
+        <div class="album-art">
+            <i class="fas fa-compact-disc"></i>
+        </div>
+
+        <div class="now-playing">
+            <p id="song-title">**Song Title**</p>
+            <p id="song-artist">Artist Name</p>
+        </div>
+
+        <audio id="audio"></audio>
+
+        <div class="progress-bar-area">
+            <div class="progress-container" onclick="setProgress(event)">
+                <div id="progress"></div>
+            </div>
+            <div class="time-box">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+        
+        <div class="controls-area">
+            <button class="control-btn" onclick="prevSong()"><i class="fas fa-backward"></i></button>
+            <div class="play-btn-circle" id="play-btn" onclick="togglePlay()"><i class="fas fa-play"></i></div>
+            <button class="control-btn" onclick="nextSong()"><i class="fas fa-forward"></i></button>
+        </div>
+
+        <div class="volume-control">
+            <i class="fas fa-volume-down"></i>
+            <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.75" oninput="setVolume()">
+            <i class="fas fa-volume-up"></i>
+        </div>
+    </div>
+    
+    <div class="playlist-card">
+        <h3>Playlist</h3>
+        <ul id="playlist">
+            </ul>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
