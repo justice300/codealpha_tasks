@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+
+    <div class="calculator">
+        
+        <button id="mode-toggle" onclick="toggleDarkMode()">☀️ Light Mode</button> 
+        <button id="angle-mode-toggle" onclick="toggleAngleMode()">RAD</button> 
+        
+        <div class="display-container">
+            <div id="history-display"></div>
+            <input type="text" id="main-display" disabled>
+        </div>
+
+        <div class="buttons">
+            
+            <button class="func" onclick="handleFunction('sin')">sin</button>
+            <button class="func" onclick="handleFunction('cos')">cos</button>
+            <button class="func" onclick="handleFunction('tan')">tan</button>
+            <button class="func" onclick="handleFunction('pow2')">x²</button>
+            <button class="func" onclick="handleFunction('sqrt')">√</button>
+
+            <button class="func" onclick="handleFunction('log')">log</button>
+            <button class="func" onclick="handleFunction('ln')">ln</button>
+            <button class="func" onclick="press('Math.PI')">π</button>
+            <button class="func" onclick="press('Math.E')">e</button>
+            <button class="func" onclick="deleteLast()">DEL</button>
+            
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button class="op" onclick="press('/')">÷</button>
+            <button class="op" onclick="press('**')">^</button>
+
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button class="op" onclick="press('*')">×</button>
+            <button class="op" onclick="press('-')">−</button>
+
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="press('.')">.</button>
+            <button class="op" onclick="press('+')">+</button>
+            
+            <button onclick="clearDisplay()" class="u">C</button>
+            <button onclick="press('0')" style="grid-column: span 2;">0</button>
+            <button onclick="calculate()" class="u" style="grid-column: span 2;">=</button>
+            
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
